@@ -1,0 +1,1710 @@
+<!-- Direction 2: Wafu Fusion — East meets West, the collision of cultures -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robbie Felice — Wafu Fusion</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@400;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #181617;
+  --white: #F3F1EE;
+  --gray: #BBBBBB;
+  --cream: #F4E2CA;
+  --flame-red: #C1171F;
+  --wine-red: #4F0704;
+
+  --font-heading: 'Bebas Neue', sans-serif;
+  --font-secondary: 'Montserrat', sans-serif;
+  --font-body: 'Montserrat', sans-serif;
+  --font-accent: 'Caveat', cursive;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  background: var(--black);
+  color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+section {
+  scroll-snap-align: start;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  mix-blend-mode: difference;
+}
+
+.nav-logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.nav-logo svg {
+  height: 14px;
+  width: auto;
+  display: block;
+  fill: currentColor;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--flame-red);
+  transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+/* Vertical side accent */
+.vertical-side-accent {
+  position: fixed;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.85;
+  z-index: 999;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  transition: color 0.4s ease, text-shadow 0.4s ease, opacity 0.4s ease;
+}
+
+.vertical-side-accent.on-light {
+  color: var(--black);
+  text-shadow: none;
+  opacity: 0.7;
+}
+
+/* Mobile nav toggle */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 30px;
+  height: 20px;
+  position: relative;
+}
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--white);
+  position: absolute;
+  left: 0;
+  transition: all 0.3s;
+}
+.nav-toggle span:nth-child(1) { top: 0; }
+.nav-toggle span:nth-child(2) { top: 9px; }
+.nav-toggle span:nth-child(3) { top: 18px; }
+
+/* ===== HERO ===== */
+.hero {
+  height: 100vh;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-split {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Japanese side — clean, minimal */
+.hero-jp {
+  background: var(--black);
+  z-index: 2;
+  position: relative;
+}
+
+.hero-jp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('images/pattern-01-white.svg') center/cover no-repeat;
+  opacity: 0.08;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.hero-jp-inner {
+  text-align: right;
+  padding-right: 3rem;
+  transform: translateX(-30px);
+  opacity: 0;
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s;
+}
+
+.hero-jp-inner.visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.hero-jp .vertical-text {
+  writing-mode: vertical-rl;
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--flame-red);
+  opacity: 0.6;
+  position: absolute;
+  left: 3rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Italian side — warm, textured */
+.hero-it {
+  background: var(--black) url('images/chef-robbie-2.jpg') center/cover no-repeat;
+  position: relative;
+}
+
+.hero-it::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(24, 22, 23, 0.7) 0%, rgba(24, 22, 23, 0.25) 45%, rgba(24, 22, 23, 0.45) 100%);
+}
+
+.hero-it-inner {
+  padding-left: 3rem;
+  transform: translateX(30px);
+  opacity: 0;
+  transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s;
+}
+
+.hero-it-inner.visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.hero-name {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hero-name h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(4rem, 12vw, 12rem);
+  line-height: 0.85;
+  letter-spacing: 0.02em;
+  color: var(--white);
+}
+
+.hero-name h1 span.first {
+  display: block;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.6s;
+}
+
+.hero-name h1 span.last {
+  display: block;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.8s;
+  color: var(--white);
+}
+
+.hero-name.visible h1 span.first,
+.hero-name.visible h1 span.last {
+  clip-path: inset(0 0 0 0);
+}
+
+.hero-tagline {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: clamp(0.7rem, 1vw, 0.9rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin-top: 1rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.8s ease 1.8s;
+}
+
+.hero-name.visible .hero-tagline {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-scroll span {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.scroll-chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--flame-red);
+  animation: scrollBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+/* ===== ABOUT / BIO ===== */
+.about {
+  min-height: 100vh;
+  display: flex;
+  position: relative;
+  background: var(--black);
+  overflow: hidden;
+}
+
+.about-vertical-bar {
+  width: 80px;
+  background: var(--wine-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.about-vertical-bar .vert-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--flame-red);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.about-vertical-bar .vert-label.visible { opacity: 0.7; }
+
+.about-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  padding: 8rem 5rem;
+  align-items: center;
+}
+
+.about-left {
+  order: 2;
+  transform: translateX(40px);
+  opacity: 0;
+  transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.about-left.visible { transform: translateX(0); opacity: 1; }
+
+.about-left .section-label {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--flame-red);
+  margin-bottom: 2rem;
+}
+
+.about-left h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+  margin-bottom: 2rem;
+  color: var(--white);
+}
+
+.about-left p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--gray);
+  max-width: 480px;
+}
+
+.about-right {
+  order: 1;
+  transform: translateX(-40px);
+  opacity: 0;
+  transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s;
+  position: relative;
+}
+.about-right.visible { transform: translateX(0); opacity: 1; }
+
+.about-image-placeholder {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.05) contrast(1.03);
+}
+
+.about-image-placeholder::after {
+  content: 'CHEF ROBBIE FELICE';
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.8;
+  z-index: 2;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.about-pullquote {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  letter-spacing: 0.02em;
+  color: var(--cream);
+  margin-top: 2rem;
+  line-height: 1.3;
+}
+
+/* Floating vertical text decorations */
+.float-vert {
+  position: absolute;
+  writing-mode: vertical-rl;
+  font-family: var(--font-heading);
+  font-size: 6rem;
+  color: var(--wine-red);
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.float-vert.visible { opacity: 0.15; }
+.float-vert.fv-1 { right: 5rem; top: 10%; }
+.float-vert.fv-2 { left: 100px; bottom: 5%; }
+
+/* ===== RESTAURANTS ===== */
+.restaurants {
+  padding: 10rem 3rem;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.restaurants-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.restaurants-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 6rem;
+  align-items: end;
+}
+
+.restaurants-label {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--flame-red);
+  margin-bottom: 1.5rem;
+}
+
+.restaurants-title {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.95;
+  color: var(--black);
+}
+
+.restaurants-subtitle {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #555;
+  max-width: 400px;
+  justify-self: end;
+}
+
+.restaurants-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+a.restaurant-card { text-decoration: none; color: inherit; display: block; }
+
+.restaurant-card {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.restaurant-card-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.restaurant-card:nth-child(1) .restaurant-card-bg {
+  background-image: url('images/restaurants/viaggio.avif');
+}
+.restaurant-card:nth-child(2) .restaurant-card-bg {
+  background-image: url('images/restaurants/osteria-crescendo.avif');
+}
+.restaurant-card:nth-child(3) .restaurant-card-bg {
+  background-image: url('images/restaurants/pasta-rament.jpg');
+}
+.restaurant-card:nth-child(4) .restaurant-card-bg {
+  background-image: url('images/restaurants/bar-mutz.avif');
+}
+
+.restaurant-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(243, 241, 238, 0.06);
+  z-index: 2;
+  transition: border-color 0.4s;
+}
+
+.restaurant-card:hover::before {
+  border-color: rgba(193, 23, 31, 0.3);
+}
+
+.restaurant-card:hover .restaurant-card-bg {
+  transform: scale(1.05);
+}
+
+.restaurant-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem;
+  z-index: 3;
+  background: linear-gradient(to top, rgba(24, 22, 23, 0.9) 0%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.restaurant-card-number {
+  font-family: var(--font-heading);
+  font-size: 5rem;
+  color: rgba(243, 241, 238, 0.08);
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  z-index: 2;
+  line-height: 1;
+}
+
+.restaurant-card-type {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--flame-red);
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              margin-top 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              opacity 0.4s ease 0.15s;
+}
+
+.restaurant-card:hover .restaurant-card-type {
+  max-height: 3rem;
+  margin-top: 0.75rem;
+  opacity: 1;
+}
+
+.restaurant-card-name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--white);
+  line-height: 1.1;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.restaurant-card:hover .restaurant-card-name {
+  transform: translateY(-5px);
+}
+
+.restaurant-card-arrow {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(243, 241, 238, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  background: rgba(24, 22, 23, 0.5);
+}
+
+.restaurant-card:hover .restaurant-card-arrow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.restaurant-card-arrow svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--white);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+/* ===== PHILOSOPHY ===== */
+.philosophy {
+  min-height: 100vh;
+  background: var(--wine-red);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6rem 3rem;
+}
+
+.philosophy-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(170, 133, 226, 0.04) 60px,
+      rgba(170, 133, 226, 0.04) 61px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 60px,
+      rgba(197, 215, 65, 0.03) 60px,
+      rgba(197, 215, 65, 0.03) 61px
+    );
+}
+
+.philosophy-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  text-align: center;
+}
+
+.philosophy-content .section-label {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 3rem;
+}
+
+.philosophy-statement {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 3rem;
+}
+
+.philosophy-statement .line {
+  display: block;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.philosophy-statement .line.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.philosophy-statement .line:nth-child(2) { transition-delay: 0.15s; }
+.philosophy-statement .line:nth-child(3) { transition-delay: 0.3s; }
+
+.philosophy-statement .highlight {
+  color: var(--white);
+}
+
+.philosophy-body {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--gray);
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease 0.5s;
+}
+.philosophy-body.visible { opacity: 1; transform: translateY(0); }
+
+.philosophy-accent {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--white);
+  opacity: 0;
+  transition: opacity 0.8s ease 0.7s;
+}
+.philosophy-accent.visible { opacity: 1; }
+
+/* Floating elements */
+.phi-float {
+  position: absolute;
+  font-family: var(--font-heading);
+  font-size: 10rem;
+  color: rgba(243, 241, 238, 0.05);
+  pointer-events: none;
+}
+.phi-float-1 {
+  top: -2rem;
+  left: -1rem;
+  writing-mode: vertical-rl;
+  font-size: 7rem;
+  letter-spacing: 0.08em;
+}
+.phi-float-2,
+.phi-float-about,
+.phi-float-rest {
+  top: 6%;
+  right: -1.5rem;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.04em;
+  font-size: 8rem;
+}
+.phi-float-2,
+.phi-float-about {
+  color: rgba(243, 241, 238, 0.08);
+}
+.phi-float-rest {
+  color: rgba(24, 22, 23, 0.06);
+}
+
+/* ===== RECOGNITION (James Beard + Drew Barrymore) ===== */
+.recognition {
+  background: var(--white);
+  padding: 8rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.recognition-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.recognition .section-label {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--flame-red);
+  display: block;
+  margin-bottom: 1.25rem;
+}
+.recognition-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1;
+  color: var(--black);
+  margin-bottom: 4rem;
+  max-width: 22ch;
+}
+.recognition-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+.rec-card {
+  position: relative;
+  background: #1f1d1e;
+  border: 1px solid rgba(243, 241, 238, 0.06);
+  display: flex;
+  flex-direction: column;
+  min-height: 520px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.6s ease;
+}
+.rec-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(193, 23, 31, 0.35);
+}
+.rec-card-eyebrow {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--flame-red);
+}
+.rec-card-source {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cream);
+  opacity: 0.7;
+}
+.rec-card-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  line-height: 1.05;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.rec-card-body {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--gray);
+  max-width: 42ch;
+}
+.rec-card-cta {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+.rec-card-cta svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.rec-card:hover .rec-card-cta svg { transform: translateX(6px); }
+
+/* Beard card: text-driven */
+.rec-card-beard {
+  padding: 3rem;
+  gap: 1.5rem;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(193, 23, 31, 0.08), transparent 55%),
+    #1f1d1e;
+}
+.rec-card-beard .rec-card-mark {
+  position: absolute;
+  top: 2.5rem;
+  right: 2.5rem;
+  font-family: var(--font-heading);
+  font-size: 4.5rem;
+  line-height: 0.85;
+  color: rgba(243, 241, 238, 0.06);
+  text-align: right;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+.rec-card-beard .rec-card-headline { margin-top: 0.5rem; max-width: 14ch; }
+.rec-card-beard .rec-card-divider {
+  width: 48px;
+  height: 2px;
+  background: var(--flame-red);
+  margin: 0.25rem 0 0.5rem;
+}
+.rec-card-beard .rec-card-year {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  color: var(--cream);
+  opacity: 0.85;
+}
+
+/* Drew card: full-bleed image background, Beard-style text overlaid */
+.rec-card-drew {
+  text-decoration: none;
+  color: inherit;
+  padding: 3rem;
+  gap: 1.5rem;
+  justify-content: flex-end;
+}
+.rec-card-drew .rec-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.rec-card-drew .rec-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.05) contrast(1.05) brightness(0.7);
+  transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.rec-card-drew:hover .rec-card-image img { transform: scale(1.04); }
+.rec-card-drew .rec-card-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 22, 23, 0.15) 0%, rgba(24, 22, 23, 0.55) 45%, rgba(24, 22, 23, 0.92) 100%);
+}
+.rec-card-drew > .rec-card-eyebrow,
+.rec-card-drew > .rec-card-headline,
+.rec-card-drew > .rec-card-divider,
+.rec-card-drew > .rec-card-meta,
+.rec-card-drew > .rec-card-body,
+.rec-card-drew > .rec-card-cta {
+  position: relative;
+  z-index: 2;
+}
+.rec-card-drew .rec-card-headline { margin-top: 0.5rem; max-width: 18ch; }
+.rec-card-drew .rec-card-divider {
+  width: 48px;
+  height: 2px;
+  background: var(--flame-red);
+  margin: 0.25rem 0 0.5rem;
+}
+.rec-card-drew .rec-card-meta {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  color: var(--cream);
+  opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+  .recognition { padding: 6rem 1.5rem; }
+  .recognition-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .rec-card { min-height: 460px; }
+  .rec-card-beard { padding: 2rem; }
+  .rec-card-beard .rec-card-mark { top: 1.5rem; right: 1.5rem; font-size: 3rem; }
+  .rec-card-drew { padding: 2rem; }
+}
+
+/* ===== PRESS ===== */
+.press {
+  background: var(--black);
+  padding: 6rem 5rem;
+  position: relative;
+}
+
+.press .section-label {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--flame-red);
+  margin-bottom: 4rem;
+}
+
+.press-track-wrapper {
+  overflow: hidden;
+  position: relative;
+}
+
+.press-items {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  width: max-content;
+  animation: pressScroll 60s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.press-track-wrapper:hover .press-items {
+  animation-play-state: paused;
+}
+
+@keyframes pressScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.press-item {
+  flex-shrink: 0;
+  width: 240px;
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem 2rem;
+  border: 1px solid rgba(243, 241, 238, 0.12);
+  transition: border-color 0.4s ease, background 0.4s ease;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.press-item:hover {
+  border-color: var(--flame-red);
+  background: rgba(193, 23, 31, 0.06);
+}
+
+.press-item.featured {
+  border-color: var(--cream);
+  position: relative;
+}
+
+.press-item.featured::before {
+  content: 'NOMINATED';
+  position: absolute;
+  top: -0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-secondary);
+  font-weight: 600;
+  font-size: 0.5rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--black);
+  padding: 0 0.5rem;
+}
+
+.press-name {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.press-detail {
+  font-family: var(--font-secondary);
+  font-weight: 400;
+  font-size: 0.7rem;
+  color: var(--gray);
+  margin-top: 0.5rem;
+  letter-spacing: 0.1em;
+}
+
+.press-divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(243, 241, 238, 0.15);
+  flex-shrink: 0;
+}
+
+/* ===== SOCIAL ===== */
+.social {
+  background: var(--cream);
+  color: var(--black);
+  padding: 6rem 5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.social::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(170, 133, 226, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.social h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.social .tagline {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--wine-red);
+  margin-bottom: 3rem;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--wine-red);
+  text-decoration: none;
+  position: relative;
+  padding: 0.5rem 0;
+  transition: color 0.3s ease;
+}
+
+.social-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--flame-red);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.social-link:hover { color: var(--flame-red); }
+.social-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--black);
+  padding: 3rem 5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(170, 133, 226, 0.1);
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  color: var(--white);
+}
+.footer-logo svg {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+.footer-logo svg path {
+  fill: currentColor;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.footer-right span {
+  font-family: var(--font-secondary);
+  font-weight: 400;
+  font-size: 0.7rem;
+  color: var(--gray);
+  letter-spacing: 0.1em;
+}
+
+.footer-accent {
+  width: 30px;
+  height: 2px;
+  background: var(--flame-red);
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .about-content {
+    padding: 6rem 3rem;
+    gap: 3rem;
+  }
+
+  .restaurants-header {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .restaurants-subtitle {
+    justify-self: start;
+  }
+
+  .restaurants-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--black);
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    z-index: 1001;
+    mix-blend-mode: normal;
+  }
+  .nav-links.open a { font-size: 1.2rem; }
+
+  .vertical-side-accent { display: none; }
+
+  .hero { flex-direction: column; }
+  .hero-jp .vertical-text { display: none; }
+
+  .about-vertical-bar { width: 40px; }
+  .about-content {
+    grid-template-columns: 1fr;
+    padding: 4rem 2rem;
+    gap: 2rem;
+  }
+
+  .restaurants { padding: 6rem 1.5rem; }
+
+  .restaurants-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .restaurant-card {
+    aspect-ratio: 16/9;
+  }
+
+  .restaurant-card-type {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .philosophy { padding: 4rem 2rem; }
+
+  .press { padding: 4rem 2rem; }
+  .press-items { gap: 1.5rem; }
+  .press-item { padding: 1.5rem 2rem; }
+
+  .social { padding: 4rem 2rem; }
+  .social-links { gap: 1.5rem; }
+
+  .footer {
+    padding: 2rem;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 375px) {
+  .hero-name h1 { font-size: 3.5rem; }
+  .philosophy-statement { font-size: 2rem; }
+}
+
+/* ===== BRUSH STROKE REVEAL ===== */
+.brush-reveal {
+  clip-path: polygon(
+    0% 45%, 5% 42%, 12% 47%, 20% 44%, 28% 48%, 35% 43%,
+    42% 46%, 50% 42%, 58% 47%, 65% 44%, 72% 48%, 80% 43%,
+    88% 46%, 95% 43%, 100% 45%, 100% 55%, 95% 58%, 88% 54%,
+    80% 57%, 72% 53%, 65% 56%, 58% 53%, 50% 58%, 42% 54%,
+    35% 57%, 28% 53%, 20% 56%, 12% 53%, 5% 58%, 0% 55%
+  );
+  transition: clip-path 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.brush-reveal.visible {
+  clip-path: polygon(
+    0% 0%, 5% 0%, 12% 0%, 20% 0%, 28% 0%, 35% 0%,
+    42% 0%, 50% 0%, 58% 0%, 65% 0%, 72% 0%, 80% 0%,
+    88% 0%, 95% 0%, 100% 0%, 100% 100%, 95% 100%, 88% 100%,
+    80% 100%, 72% 100%, 65% 100%, 58% 100%, 50% 100%, 42% 100%,
+    35% 100%, 28% 100%, 20% 100%, 12% 100%, 5% 100%, 0% 100%
+  );
+}
+
+/* Parallax container */
+.parallax-el {
+  will-change: transform;
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <a href="#" class="nav-logo" aria-label="Robbie Felice">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 149.89 11.58" fill="currentColor" aria-hidden="true">
+      <g>
+        <path d="M13.42,11.49l-4.26-4.7-7.48.05-.07,4.72-1.6.02V.31s12.25,0,12.25,0c1.8-.02,3.34,1,3.36,3.1.02,2.14-1.46,3.29-3.27,3.31h-1.17s4.4,4.74,4.4,4.74l-2.16.03ZM11.94,1.79l-10.29-.06.02,3.7,10.45-.09c.89-.01,1.94-.46,1.92-1.88-.01-1.13-.92-1.68-2.1-1.67Z"/>
+        <path d="M21.62,11.49c-3.61.08-5.37-1.49-5.45-5.46-.08-3.95,1.6-5.65,5.22-5.72,3.6-.08,5.28,1.51,5.36,5.46.08,3.97-1.51,5.65-5.13,5.72ZM21.42,1.65c-3.01.06-3.62,1.51-3.56,4.35.06,2.85.72,4.22,3.73,4.16,3-.06,3.51-1.48,3.45-4.35-.06-2.84-.62-4.22-3.62-4.16Z"/>
+        <path d="M32.05,11.19h-4.49s.01-10.88.01-10.88h4.49c1.63,0,3.33.66,3.32,2.53,0,.98-.65,1.76-1.57,2.03,1.35.23,2.47,1.16,2.47,2.71,0,2.48-2.04,3.6-4.23,3.6ZM31.87,1.75l-2.72.05v2.66s2.74-.05,2.74-.05c.99,0,1.85-.47,1.85-1.37,0-.98-.9-1.29-1.88-1.29ZM31.77,5.83l-2.62.05v3.92s2.77-.05,2.77-.05c1.51,0,2.69-.66,2.69-2.07,0-1.13-.82-1.86-2.84-1.86Z"/>
+        <path d="M50.55,11.14h-13.07s-.12-10.88-.12-10.88h13.07c1.63,0,3.33.64,3.35,2.51.01.98-.63,1.77-1.55,2.05,1.35.21,2.48,1.13,2.5,2.68.03,2.48-2,3.62-4.19,3.65ZM50.26,1.71l-11.28-.04.03,2.66,11.31.04c.99-.01,1.84-.49,1.83-1.39-.01-.98-.92-1.28-1.89-1.27ZM50.21,5.79l-11.19-.04.04,3.92,11.34.04c1.51-.02,2.68-.69,2.67-2.1-.01-1.13-.84-1.84-2.86-1.82Z"/>
+        <path d="M55.81,11.14V.27s1.62-.02,1.62-.02v10.87s-1.62.02-1.62.02Z"/>
+        <path d="M59.05,11.18l-.05-10.96,11.5.02v1.45s-9.89-.02-9.89-.02v2.77s9.9.01,9.9.01v1.42s-9.91-.01-9.91-.01l.04,3.78,9.89.09v1.45s-11.48,0-11.48,0Z"/>
+      </g>
+      <g>
+        <path d="M82.32,6.78l.02,4.4-2.94.02-.05-10.87h6.74s.01,2.24.01,2.24l-3.8.05v1.82s3.81-.05,3.81-.05v2.34s-3.79.05-3.79.05Z"/>
+        <path d="M87.01,11.2l-.05-10.87,18.23-.06v2.31s-15.27.05-15.27.05v1.63s15.29-.05,15.29-.05v2.21s-15.27.05-15.27.05v2.42s15.3-.05,15.3-.05v2.31s-18.21.06-18.21.06Z"/>
+        <path d="M106.16,11.17l-.05-10.91h2.94s.04,8.48.04,8.48l9.56-.05v2.42s-12.49.06-12.49.06Z"/>
+        <path d="M119.08,11.17l-.05-10.87h2.94s.05,10.86.05,10.86h-2.94Z"/>
+        <path d="M130.47,11.45c-4,.02-7.88-1.51-7.9-5.69C122.56,1.31,127.07.02,130.42,0c2.38-.01,7.79.32,9.73,1.21l-.58,2.31c-1.57-.72-6.92-1.14-8.87-1.13-3.22.02-5.06,1.25-5.05,3.38.01,2.13,1.96,3.31,5.08,3.31,2.25-.01,7.3-.5,8.88-1.17l.61,2.27c-1.89.82-7.16,1.26-9.74,1.27Z"/>
+        <path d="M141.43,11.2l-.05-10.93h8.46s.01,2.3.01,2.3l-5.52.05v1.63s5.52-.05,5.52-.05v2.21s-5.51.05-5.51.05v2.42s5.53-.05,5.53-.05v2.31s-8.45.06-8.45.06Z"/>
+      </g>
+    </svg>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#restaurants">Restaurants</a></li>
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#press">Press</a></li>
+    <li><a href="#social">Follow</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-split hero-jp">
+    <div class="hero-jp-inner" data-animate="slide-left"></div>
+  </div>
+  <div class="hero-split hero-it">
+    <div class="hero-it-inner" data-animate="slide-right">
+    </div>
+  </div>
+  <div class="hero-name" id="heroName">
+    <h1>
+      <span class="first">ROBBIE</span>
+      <span class="last">FELICE</span>
+    </h1>
+    <p class="hero-tagline">Built on obsession. Driven by reinvention.</p>
+  </div>
+  <div class="hero-scroll">
+    <span>Keep Going</span>
+    <svg class="scroll-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 9l6 6 6-6"/>
+    </svg>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="phi-float phi-float-about parallax-el" data-speed="-0.15">UNCONVENTIONAL</div>
+
+  <div class="about-content">
+    <div class="about-left" data-animate="slide-left">
+      <span class="section-label">About</span>
+      <h2>NOT JUST<br>A CHEF</h2>
+      <p>Robbie Felice opened his first restaurant at 26. Since then, he has built a portfolio of concepts that move between tradition, experimentation, and culture-driven dining. Before that came the foundation: the Culinary Institute of America, Babbo, B&B Las Vegas, the salumi program, stages at Pure-C and The Jane, and time at The Modern. Then came New Jersey, and with it Viaggio, Osteria Crescendo, pastaRAMEN, and Bar Mutz. Different expressions, same obsession: keep evolving.</p>
+    </div>
+    <div class="about-right" data-animate="slide-right">
+      <div class="about-image-placeholder brush-reveal">
+        <img src="images/chef-robbie-1.jpg" alt="Chef Robbie Felice">
+      </div>
+      <p class="about-pullquote">"Standing still is the only thing I'm bad at."</p>
+    </div>
+  </div>
+</section>
+
+<!-- Restaurants -->
+<section class="restaurants" id="restaurants">
+  <div class="phi-float phi-float-rest parallax-el" data-speed="-0.15">IMMERSIVE</div>
+  <div class="restaurants-inner">
+    <div class="restaurants-header">
+      <div class="reveal">
+        <h2 class="restaurants-title">THE<br>RESTAURANTS</h2>
+      </div>
+      <p class="restaurants-subtitle reveal-right">Four rooms. One obsession. From Italian tradition to the Wafu collision that made his name.</p>
+    </div>
+    <div class="restaurants-grid stagger">
+      <a href="https://www.viaggioristorante.com/" target="_blank" rel="noopener" class="restaurant-card">
+        <div class="restaurant-card-bg"></div>
+        <span class="restaurant-card-number">01</span>
+        <div class="restaurant-card-arrow">
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="restaurant-card-content">
+          <h3 class="restaurant-card-name">VIAGGIO<br>RISTORANTE</h3>
+          <div class="restaurant-card-type">A passage through Italy</div>
+        </div>
+      </a>
+      <a href="https://www.osteriacrescendo.com/" target="_blank" rel="noopener" class="restaurant-card">
+        <div class="restaurant-card-bg"></div>
+        <span class="restaurant-card-number">02</span>
+        <div class="restaurant-card-arrow">
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="restaurant-card-content">
+          <h3 class="restaurant-card-name">OSTERIA<br>CRESCENDO</h3>
+          <div class="restaurant-card-type">Italy, in chorus</div>
+        </div>
+      </a>
+      <a href="https://www.pastaramen.com/" target="_blank" rel="noopener" class="restaurant-card">
+        <div class="restaurant-card-bg"></div>
+        <span class="restaurant-card-number">03</span>
+        <div class="restaurant-card-arrow">
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="restaurant-card-content">
+          <h3 class="restaurant-card-name">PASTA<br>RAMEN</h3>
+          <div class="restaurant-card-type">Italian technique. Japanese precision.</div>
+        </div>
+      </a>
+      <a href="https://www.pastaramen.com/" target="_blank" rel="noopener" class="restaurant-card">
+        <div class="restaurant-card-bg"></div>
+        <span class="restaurant-card-number">04</span>
+        <div class="restaurant-card-arrow">
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="restaurant-card-content">
+          <h3 class="restaurant-card-name">BAR<br>MUTZ</h3>
+          <div class="restaurant-card-type">A love letter to mozzarella</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Philosophy -->
+<section class="philosophy" id="philosophy">
+  <div class="philosophy-bg-pattern"></div>
+  <div class="phi-float phi-float-2 parallax-el" data-speed="-0.15">OBSESSION</div>
+
+  <div class="philosophy-content">
+    <span class="section-label" data-animate="fade">The Philosophy</span>
+    <h2 class="philosophy-statement">
+      <span class="line" data-animate="stagger"><span class="highlight">CRAFT</span> &amp; QUALITY</span>
+      <span class="line" data-animate="stagger">CREATIVE <span class="highlight">EVOLUTION</span></span>
+      <span class="line" data-animate="stagger"><span class="highlight">CULTURE</span> &amp; HOSPITALITY</span>
+    </h2>
+    <p class="philosophy-body" data-animate="fade-up">Classically trained, fundamentally restless. Robbie Felice builds restaurants around a simple belief: technique matters, but only if it leads to something memorable on the plate and in the room. His work draws from Italian tradition, Japanese influence, and a constant drive to push beyond what feels expected. From handmade pasta and salumi to ramen, crudo, and immersive dining experiences, every concept starts with craft and ends with feeling. When the lane he is in stops being interesting, he does not slow down, he builds a new one.
+    </p>
+    <p class="philosophy-accent" data-animate="fade">Where craft meets culture</p>
+  </div>
+</section>
+
+<!-- Recognition -->
+<section class="recognition" id="recognition">
+  <div class="recognition-inner">
+    <span class="section-label" data-animate="fade">Recognition</span>
+    <h2 class="recognition-title" data-animate="slide-up">Honored by the industry. Invited into the conversation.</h2>
+    <div class="recognition-grid">
+      <a class="rec-card rec-card-beard" href="https://www.jamesbeard.org/blog/the-2020-james-beard-award-semifinalists" target="_blank" rel="noopener" data-animate="slide-up">
+        <div class="rec-card-mark">JBF<br>'20</div>
+        <span class="rec-card-eyebrow">Nominee &middot; 2020</span>
+        <h3 class="rec-card-headline">James Beard<br>Award Nominee</h3>
+        <div class="rec-card-divider"></div>
+        <span class="rec-card-year">Rising Star Chef &mdash; Semifinalist</span>
+        <p class="rec-card-body">Recognized as one of America's most promising culinary voices, Felice's nomination places him among the elite chefs shaping the future of American dining.</p>
+        <span class="rec-card-cta">
+          Read the Announcement
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+
+      <a class="rec-card rec-card-drew" href="https://www.thedrewbarrymoreshow.com/videos/pastaramen-chef-robbie-felice-shows-drew-barrymore-how-to-make-italian-japanese-fusion-ramen" target="_blank" rel="noopener" data-animate="slide-up">
+        <div class="rec-card-image">
+          <img src="https://api.thedrewbarrymoreshow.com/sites/default/files/styles/1280x720/public/images/2024-10/TDBS_Oct%2016%202024_4S6A0091.jpg?h=41f55a5b" alt="Chef Robbie Felice and Drew Barrymore cooking together" loading="lazy">
+        </div>
+        <span class="rec-card-eyebrow">Featured &middot; 2024</span>
+        <h3 class="rec-card-headline">Italian-Japanese<br>Fusion Ramen, On Air</h3>
+        <div class="rec-card-divider"></div>
+        <span class="rec-card-meta">The Drew Barrymore Show</span>
+        <p class="rec-card-body">Felice joins Drew in the kitchen to cook one of pastaRAMEN's signature dishes &mdash; a national audience meets the Wafu philosophy first-hand.</p>
+        <span class="rec-card-cta">
+          Watch the Segment
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Press -->
+<section class="press" id="press">
+  <span class="section-label">Press &amp; Accolades</span>
+  <div class="press-track-wrapper">
+    <div class="press-items">
+      <!-- Set 1 -->
+      <a class="press-item" href="https://www.forbes.com/sites/garystern/2024/05/23/james-beard-rising-chef-in-new-jersey-blends-italian-and-japanese-foods/" target="_blank" rel="noopener"><div class="press-name">FORBES</div><div class="press-detail">James Beard Rising Chef Blends Italian &amp; Japanese</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://vegas.eater.com/2025/5/15/24431215/cathedrale-las-vegas-strip-restaurant-closes-caviar-aria-tao-pastaramen-naughty-patty-cosmopolitan" target="_blank" rel="noopener"><div class="press-name">EATER</div><div class="press-detail">pastaRAMEN Las Vegas</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://www.cbsnews.com/video/how-chef-robbie-felice-is-combining-japanese-and-italian-cuisines-for-unique-flavors/" target="_blank" rel="noopener"><div class="press-name">CBS NEWS</div><div class="press-detail">Combining Japanese &amp; Italian Cuisines</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://www.today.com/video/italian-ramen-with-japanese-miso-get-the-recipe-209533509807" target="_blank" rel="noopener"><div class="press-name">TODAY SHOW</div><div class="press-detail">Pasta Napolitan Recipe</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://njmonthly.com/articles/eat-drink/readers-poll-nj-restaurants-2024/" target="_blank" rel="noopener"><div class="press-name">NJ MONTHLY</div><div class="press-detail">Readers' Favorite Restaurants 2024</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://nypost.com/2023/04/12/secret-japanese-italian-restaurant-pops-up-inside-nyc-hair-salon/amp/" target="_blank" rel="noopener"><div class="press-name">NY POST</div><div class="press-detail">Secret Japanese-Italian Pop-Up in NYC</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://abcnews.go.com/GMA/Food/video/gma-celebrates-national-pasta-day-104033205" target="_blank" rel="noopener"><div class="press-name">ABC NEWS / GMA</div><div class="press-detail">National Pasta Day</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://www.mensjournal.com/food-drink/robbie-felice-interview/" target="_blank" rel="noopener"><div class="press-name">MEN'S JOURNAL</div><div class="press-detail">The Pivot: Shifting Gears</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://formidablemen.com/chef-robbie-felice-legendary-cuisine-with-an-innovative-twist/" target="_blank" rel="noopener"><div class="press-name">FORMIDABLE</div><div class="press-detail">Legendary Cuisine, Innovative Twist</div></a>
+      <div class="press-divider"></div>
+      <!-- Set 2 (duplicate for seamless loop) -->
+      <div aria-hidden="true" style="display:contents">
+      <a class="press-item" href="https://www.forbes.com/sites/garystern/2024/05/23/james-beard-rising-chef-in-new-jersey-blends-italian-and-japanese-foods/" target="_blank" rel="noopener"><div class="press-name">FORBES</div><div class="press-detail">James Beard Rising Chef Blends Italian &amp; Japanese</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://vegas.eater.com/2025/5/15/24431215/cathedrale-las-vegas-strip-restaurant-closes-caviar-aria-tao-pastaramen-naughty-patty-cosmopolitan" target="_blank" rel="noopener"><div class="press-name">EATER</div><div class="press-detail">pastaRAMEN Las Vegas</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://www.cbsnews.com/video/how-chef-robbie-felice-is-combining-japanese-and-italian-cuisines-for-unique-flavors/" target="_blank" rel="noopener"><div class="press-name">CBS NEWS</div><div class="press-detail">Combining Japanese &amp; Italian Cuisines</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://www.today.com/video/italian-ramen-with-japanese-miso-get-the-recipe-209533509807" target="_blank" rel="noopener"><div class="press-name">TODAY SHOW</div><div class="press-detail">Pasta Napolitan Recipe</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://njmonthly.com/articles/eat-drink/readers-poll-nj-restaurants-2024/" target="_blank" rel="noopener"><div class="press-name">NJ MONTHLY</div><div class="press-detail">Readers' Favorite Restaurants 2024</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://nypost.com/2023/04/12/secret-japanese-italian-restaurant-pops-up-inside-nyc-hair-salon/amp/" target="_blank" rel="noopener"><div class="press-name">NY POST</div><div class="press-detail">Secret Japanese-Italian Pop-Up in NYC</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://abcnews.go.com/GMA/Food/video/gma-celebrates-national-pasta-day-104033205" target="_blank" rel="noopener"><div class="press-name">ABC NEWS / GMA</div><div class="press-detail">National Pasta Day</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://www.mensjournal.com/food-drink/robbie-felice-interview/" target="_blank" rel="noopener"><div class="press-name">MEN'S JOURNAL</div><div class="press-detail">The Pivot: Shifting Gears</div></a>
+      <div class="press-divider"></div>
+      <a class="press-item" href="https://formidablemen.com/chef-robbie-felice-legendary-cuisine-with-an-innovative-twist/" target="_blank" rel="noopener"><div class="press-name">FORMIDABLE</div><div class="press-detail">Legendary Cuisine, Innovative Twist</div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social -->
+<section class="social" id="social">
+  <h2>FOLLOW THE JOURNEY</h2>
+  <p class="tagline">Off the plate. Into the moment.</p>
+  <div class="social-links">
+    <a href="https://www.instagram.com/robbiefelice/" target="_blank" rel="noopener" class="social-link">Instagram</a>
+    <a href="https://www.facebook.com/chefrobbief" target="_blank" rel="noopener" class="social-link">Facebook</a>
+    <a href="https://www.youtube.com/channel/UCrjzOl0TRYXvabrDdOkugsA" target="_blank" rel="noopener" class="social-link">YouTube</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-logo" aria-label="Robbie Felice">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57.8 29.66" role="img" aria-hidden="true">
+      <g>
+        <path d="M51.3,21.34c3.14,0,5.72-1.87,5.72-5.41,0-3.46-2.64-5.18-5.76-5.18l-14.1-.04v.19s-.05,0-.05,0l-.06,8.42h-7.58s.02,1.86.02,1.86h7.58s0,5.86,0,5.86l-23.81-.02v2.13s23.91.03,23.91.03v.04h2.77s0-7.85,0-7.85l5.85.05,7.29,7.84h3.73s-7.53-7.9-7.53-7.9h2.02ZM39.94,19.01v-5.87s10.73.05,10.73.05c2.04,0,3.6.93,3.6,2.8,0,2.36-1.82,3.08-3.35,3.08l-10.98-.05Z"/>
+        <path d="M52.9,29.66l-7.29-7.84-5.24-.05v7.85s-3.6,0-3.6,0v-.04l-23.92-.03v-2.97s23.81.02,23.81.02v-5.01s-7.59,0-7.59,0l-.03-2.71h7.59s.07-8.42.07-8.42h.04s0-.18,0-.18l14.52.05h.01c1.69,0,3.21.49,4.3,1.39,1.22,1,1.86,2.46,1.86,4.21,0,1.8-.63,3.3-1.82,4.35-1.09.96-2.62,1.48-4.32,1.49h-1.04s7.53,7.9,7.53,7.9h-4.9ZM39.52,20.92l6.45.06,7.29,7.84h2.57s-7.53-7.9-7.53-7.9h2.99c1.49,0,2.83-.46,3.76-1.28,1.01-.88,1.54-2.17,1.54-3.72,0-1.49-.54-2.73-1.56-3.56-.94-.77-2.27-1.2-3.77-1.2h-.01l-13.68-.04v.2s-.05,0-.05,0l-.06,8.41h-7.58s.01,1.02.01,1.02h7.59s.01,6.7.01,6.7l-23.81-.02v1.29s23.91.03,23.91.03v.04h1.93s0-7.86,0-7.86ZM50.92,19.48l-11.4-.05v-6.71s11.15.05,11.15.05c1.12,0,2.11.27,2.81.78.79.57,1.21,1.41,1.21,2.44,0,2.58-1.95,3.5-3.77,3.5ZM40.36,18.59l10.56.05c.88,0,2.94-.26,2.93-2.66,0-.75-.29-1.35-.86-1.76-.56-.4-1.36-.62-2.31-.62h0l-10.32-.05v5.03Z"/>
+      </g>
+      <g>
+        <path d="M44.53.53l-23.92-.03v-.04h-2.77s0,7.85,0,7.85l-5.85-.05L4.71.42H.98s7.53,7.9,7.53,7.9h-2.01c-3.14,0-5.72,1.88-5.72,5.42,0,3.46,2.64,5.18,5.76,5.18l14.1.04v-.19s.05,0,.05,0l.06-8.42h7.58s-.02-1.86-.02-1.86h-7.58s0-5.86,0-5.86l23.81.02V.53ZM7.12,16.47c-2.04,0-3.6-.93-3.6-2.8,0-2.36,1.82-3.08,3.35-3.08l10.98.05v5.87s-10.73-.05-10.73-.05Z"/>
+        <path d="M21.05,19.38l-14.52-.05h-.01c-1.69,0-3.21-.49-4.3-1.39-1.22-1-1.86-2.46-1.86-4.21,0-3.49,2.46-5.83,6.14-5.83h1.04S0,0,0,0h4.9s7.29,7.84,7.29,7.84l5.24.05V.05s3.6,0,3.6,0v.04l23.92.03v2.97s-23.81-.02-23.81-.02v5.01s7.59,0,7.59,0l.03,2.71h-7.59s-.06,8.42-.06,8.42h-.04s0,.18,0,.18ZM6.54,18.5l13.68.04v-.2s.05,0,.05,0l.06-8.41h7.58s-.01-1.02-.01-1.02h-7.59s-.01-6.7-.01-6.7l23.81.02V.95s-23.91-.03-23.91-.03v-.04h-1.93s0,7.86,0,7.86l-6.45-.06L4.53.84H1.96s7.53,7.9,7.53,7.9h-2.99c-3.22,0-5.3,1.97-5.3,5,0,1.49.54,2.73,1.56,3.56.94.77,2.27,1.2,3.77,1.2h.01ZM18.28,16.94l-11.16-.05h0c-1.13,0-2.1-.27-2.8-.78-.79-.57-1.21-1.41-1.21-2.44,0-2.58,1.95-3.5,3.77-3.5l11.4.05v6.71ZM7.12,16.05h0l10.32.05v-5.03s-10.57-.05-10.57-.05c-.88,0-2.94.26-2.93,2.66,0,.75.29,1.35.86,1.76.56.4,1.36.62,2.31.62h0Z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="footer-right">
+    <div class="footer-accent"></div>
+    <span>&copy; 2026 Robbie Felice. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+// ===== INTERSECTION OBSERVER FOR SCROLL ANIMATIONS =====
+const observerOptions = {
+  threshold: 0.15,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, observerOptions);
+
+// Observe all animatable elements
+document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+document.querySelectorAll('.float-vert').forEach(el => observer.observe(el));
+document.querySelectorAll('.brush-reveal').forEach(el => observer.observe(el));
+
+// ===== HERO ANIMATION ON LOAD =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('heroName').classList.add('visible');
+    document.querySelector('.hero-jp-inner').classList.add('visible');
+    document.querySelector('.hero-it-inner').classList.add('visible');
+  }, 300);
+});
+
+// ===== STAGGER ANIMATION FOR PHILOSOPHY LINES =====
+const staggerObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const lines = entry.target.querySelectorAll('.line');
+      lines.forEach((line, i) => {
+        setTimeout(() => line.classList.add('visible'), i * 200);
+      });
+      staggerObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const philStatement = document.querySelector('.philosophy-statement');
+if (philStatement) staggerObserver.observe(philStatement);
+
+// ===== PARALLAX EFFECT =====
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      const scrollY = window.pageYOffset;
+      document.querySelectorAll('.parallax-el').forEach(el => {
+        const speed = parseFloat(el.dataset.speed) || 0.1;
+        const rect = el.getBoundingClientRect();
+        const center = rect.top + rect.height / 2;
+        const offset = (center - window.innerHeight / 2) * speed;
+        el.style.transform = `translateY(${offset}px)`;
+      });
+      ticking = false;
+    });
+    ticking = true;
+  }
+});
+
+// ===== MOBILE NAV TOGGLE =====
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+  });
+});
+
+// ===== COLOR TEMPERATURE SHIFT ON SCROLL =====
+const sections = document.querySelectorAll('section');
+const body = document.body;
+
+const colorObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && entry.intersectionRatio > 0.3) {
+      const section = entry.target;
+      // Subtle body background transition for sections on dark bg
+      if (section.classList.contains('philosophy')) {
+        body.style.transition = 'background-color 0.8s ease';
+        body.style.backgroundColor = 'var(--wine-red)';
+      } else {
+        body.style.transition = 'background-color 0.8s ease';
+        body.style.backgroundColor = 'var(--black)';
+      }
+    }
+  });
+}, { threshold: 0.3 });
+
+sections.forEach(s => colorObserver.observe(s));
+
+</script>
+</body>
+</html>
