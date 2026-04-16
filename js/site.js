@@ -48,6 +48,8 @@ window.addEventListener('scroll', () => {
   if (!ticking) {
     requestAnimationFrame(() => {
       const scrollY = window.pageYOffset;
+      const nav = document.querySelector('.nav');
+      if (nav) { nav.classList.toggle('scrolled', scrollY > 50); }
       document.querySelectorAll('.parallax-el').forEach(el => {
         const speed = parseFloat(el.dataset.speed) || 0.1;
         const rect = el.getBoundingClientRect();

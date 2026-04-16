@@ -44,7 +44,16 @@ section {
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 3rem;
-  mix-blend-mode: difference;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.nav.scrolled {
+  background: rgba(26, 26, 26, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .nav-logo {
@@ -1086,6 +1095,54 @@ a.restaurant-card { text-decoration: none; color: inherit; display: block; }
   background: rgba(243, 241, 238, 0.15);
   flex-shrink: 0;
 }
+
+/* ===== ABOUT BIO CTA ===== */
+.about-bio-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 2.5rem;
+  margin-top: 2.5rem;
+  font-family: var(--font-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  border: 1px solid rgba(243, 241, 238, 0.3);
+  transition: all 0.3s ease;
+}
+.about-bio-cta:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+.about-bio-cta svg { width: 18px; height: 18px; transition: transform 0.3s ease; }
+.about-bio-cta:hover svg { transform: translateX(4px); }
+
+/* ===== PRESS HEADER ===== */
+.press-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3rem;
+}
+.press-header .section-label {
+  margin-bottom: 0;
+}
+.press-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--flame-red);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.press-all-link:hover { color: var(--white); }
+.press-all-link svg { width: 16px; height: 16px; transition: transform 0.3s ease; }
+.press-all-link:hover svg { transform: translateX(6px); }
 
 /* ===== SOCIAL ===== */
 .social {
