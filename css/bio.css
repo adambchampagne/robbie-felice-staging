@@ -1,0 +1,302 @@
+/* ===== BIO PAGE ADDITIONS ===== */
+.bio-page .bio-hero {
+  min-height: 100vh;
+  padding: 10rem 3rem 5rem;
+  position: relative;
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.bio-hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  align-items: center;
+}
+.bio-hero-left .section-label {
+  display: block;
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--flame-red);
+  margin-bottom: 2rem;
+}
+.bio-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(4rem, 10vw, 9rem);
+  line-height: 0.85;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  margin: 0 0 2rem;
+}
+.bio-hero-title .line { display: block; }
+.bio-hero-kicker {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  letter-spacing: 0.08em;
+  color: var(--flame-red);
+  text-transform: uppercase;
+  margin: 0 0 1.5rem;
+}
+.bio-hero-sub {
+  font-family: var(--font-secondary);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--gray);
+  max-width: 46ch;
+}
+.bio-portrait {
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(243, 241, 238, 0.08);
+}
+.bio-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(15%) contrast(1.05);
+}
+.phi-float-biohero {
+  top: 8%;
+  right: -1rem;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.04em;
+  font-size: 8rem;
+}
+
+/* Stats strip */
+.bio-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  background: var(--black);
+  border-top: 1px solid rgba(243, 241, 238, 0.08);
+  border-bottom: 1px solid rgba(243, 241, 238, 0.08);
+}
+.bio-stat {
+  padding: 3rem 2rem;
+  text-align: center;
+  border-right: 1px solid rgba(243, 241, 238, 0.06);
+}
+.bio-stat:last-child { border-right: none; }
+.bio-stat-num {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.bio-stat-label {
+  display: block;
+  font-family: var(--font-secondary);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--flame-red);
+}
+
+/* Chapters */
+.bio-chapter {
+  position: relative;
+  padding: 7rem 3rem;
+  overflow: hidden;
+}
+.bio-chapter-dark { background: var(--black); }
+.bio-chapter-wine { background: var(--wine-red); }
+.bio-chapter-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.5fr;
+  gap: 5rem;
+  align-items: start;
+}
+.bio-chapter-meta {
+  position: sticky;
+  top: 8rem;
+}
+.bio-chapter-num {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  color: var(--flame-red);
+  margin-bottom: 1rem;
+}
+.bio-chapter-year {
+  display: block;
+  font-family: var(--font-secondary);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(243, 241, 238, 0.15);
+}
+.bio-chapter-wine .bio-chapter-num { color: var(--white); }
+.bio-chapter-wine .bio-chapter-year { color: rgba(244, 226, 202, 0.6); border-color: rgba(244, 226, 202, 0.2); }
+.bio-chapter-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 0.9;
+  color: var(--white);
+  margin: 0;
+}
+.bio-chapter-body p {
+  font-family: var(--font-secondary);
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--gray);
+  margin-bottom: 1.5rem;
+  max-width: 62ch;
+}
+.bio-chapter-wine .bio-chapter-body p { color: rgba(244, 226, 202, 0.85); }
+.bio-chapter-body p em {
+  font-style: normal;
+  color: var(--white);
+  font-weight: 500;
+}
+.bio-chapter-wine .bio-chapter-body p em { color: var(--cream); }
+.bio-chapter-kicker {
+  font-family: var(--font-heading) !important;
+  font-size: 1.5rem !important;
+  color: var(--cream) !important;
+  letter-spacing: 0.04em;
+  margin-top: 2rem !important;
+}
+.bio-chip-list {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.bio-chip {
+  font-family: var(--font-secondary);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid rgba(243, 241, 238, 0.2);
+}
+.bio-chip a {
+  color: var(--white);
+  text-decoration: none;
+  display: block;
+  position: relative;
+}
+.bio-chip {
+  transition: border-color 0.4s ease, background 0.4s ease;
+  cursor: pointer;
+}
+.bio-chip:hover {
+  border-color: var(--flame-red);
+  background: rgba(193, 23, 31, 0.06);
+}
+.bio-chapter-wine .bio-chip { border-color: rgba(244, 226, 202, 0.3); }
+.bio-chapter-wine .bio-chip a { color: var(--cream); }
+.bio-chapter-wine .bio-chip:hover { border-color: var(--cream); background: rgba(244, 226, 202, 0.08); }
+
+.phi-float-right {
+  top: 6%;
+  right: -1.5rem;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.04em;
+  font-size: 8rem;
+}
+
+/* Pull quotes */
+.bio-pull {
+  padding: 8rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.bio-pull-wine { background: var(--wine-red); }
+.bio-pull-cream { background: var(--cream); }
+.bio-pull blockquote {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.bio-pull blockquote p {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  margin: 0 0 1.5rem;
+}
+.bio-pull-cream blockquote p { color: var(--wine-red); }
+.bio-pull blockquote cite {
+  font-family: var(--font-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-style: normal;
+  color: var(--flame-red);
+}
+.bio-pull-wine blockquote cite { color: var(--cream); }
+
+/* Closing */
+.bio-close {
+  padding: 10rem 3rem;
+  background: var(--black);
+  text-align: center;
+  border-top: 1px solid rgba(243, 241, 238, 0.08);
+}
+.bio-close-inner { max-width: 800px; margin: 0 auto; }
+.bio-close-inner .section-label { display: block; margin-bottom: 2rem; }
+.bio-close-tag {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.05;
+  color: var(--white);
+  margin: 0 0 1rem;
+}
+.bio-close-sub {
+  font-family: var(--font-accent);
+  font-size: 1.75rem;
+  color: var(--cream);
+  margin: 0 0 3rem;
+}
+.bio-close-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 2.5rem;
+  font-family: var(--font-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  border: 1px solid var(--white);
+  transition: all 0.3s ease;
+}
+.bio-close-cta:hover { background: var(--white); color: var(--black); }
+.bio-close-cta svg { width: 18px; height: 18px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .bio-hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .bio-chapter-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .bio-chapter-meta { position: static; }
+  .bio-stats { grid-template-columns: repeat(2, 1fr); }
+  .bio-stat { border-bottom: 1px solid rgba(243, 241, 238, 0.06); }
+  .bio-chapter { padding: 5rem 1.5rem; }
+  .bio-pull { padding: 5rem 1.5rem; }
+  .bio-close { padding: 6rem 1.5rem; }
+  .phi-float { font-size: 5rem !important; }
+}
